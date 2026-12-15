@@ -1,44 +1,41 @@
 # Zajel Mail website
 
-The product site for [Zajel Mail](https://github.com/odaiameera/zajel-mail) (formerly ameera.), a self-hosted webmail client for mail, calendar and contacts, built on JMAP and CalDAV.
+[Live website](https://odaiameera.github.io/zajel-mail-website/) · [Application](https://github.com/odaiameera/zajel-mail) · [Product guide](https://github.com/odaiameera/zajel-mail/blob/main/docs/guide.md)
 
-It's a static site served by **GitHub Pages**: plain HTML, CSS and a little JavaScript, with no build step and no dependencies.
+This is the static GitHub Pages site for Zajel Mail. It uses HTML, CSS, a small script and local images. No package install, build step, analytics or external fonts are required.
 
-## What's here
+## Local preview
 
-| Path | What it is |
-| --- | --- |
-| `index.html` | The whole site: hero, a tour of each app, security, install and open source. |
-| `assets/site.css` | Styles, with light and dark themes that follow the visitor's system until they pick one. |
-| `assets/site.js` | Theme toggle, mobile menu, screenshot tabs, install tabs, copy buttons and the screenshot lightbox. |
-| `assets/screenshots/` | Screenshots of the real app, taken against a mock mail server with fictional people and data. They're the same images as the app's README. |
-| `404.html` | Shown by GitHub Pages for any missing page. |
-| `.nojekyll` | Tells GitHub Pages to serve the files as they are, without Jekyll. |
-
-Icons are inlined from [Lucide](https://lucide.dev), the same set the app uses.
-
-## Run it locally
-
-Any static file server works. From this folder:
+From the repository root, serve the files with a static server.
 
 ```sh
-python -m http.server 8080
+python3 -m http.server 8080 --bind 127.0.0.1
 ```
 
-Then open `http://localhost:8080`.
+Open [localhost:8080](http://localhost:8080/). To check deployment paths, run the server from the parent directory instead and open [the project URL](http://localhost:8080/zajel-mail-website/).
 
-## Publishing
+## Editing
 
-GitHub Pages serves the `main` branch from the repository root (**Settings → Pages → Deploy from a branch → `main` / `/ (root)`**). Every push to `main` is live within a minute or two.
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page copy, folded pigeon and landscape artwork, tour panels, FAQs and share metadata |
+| `assets/site.css` | Responsive layout, illustration colours, light and dark themes, reduced motion |
+| `assets/site.js` | Theme preference, navigation, tab controls, screenshot viewer and code copying |
+| `assets/screenshots/` | Product captures made with fictional accounts |
+| `assets/social.png` | 1280 × 640 preview for shared links |
+| `404.html` | Missing-page screen, including links from nested paths |
+| `.nojekyll` | Serve the static files directly |
 
-If the site moves to a custom domain:
-1. Add a `CNAME` file with the domain.
-2. Update the `og:image` URL in `index.html`.
-3. Update the `/zajel-mail-website/` links in `404.html`.
+Keep the installation steps, AI permissions and privacy descriptions aligned with the [app guide](https://github.com/odaiameera/zajel-mail/blob/main/docs/guide.md). New screenshots come from the app repository’s `docs/screenshots/` directory. Only use fictional mail and check the whole frame for personal information. The inbox follows the site theme. Other tour panels show the captured theme.
 
-## Updating screenshots
+## Before publishing
 
-The screenshots come from the app repository's `docs/screenshots/`. When they change there, copy the new files into `assets/screenshots/` with the same names.
+- Check the desktop layout and a narrow phone. Switch themes, refresh, open the mobile menu and dismiss it with Escape.
+- Check keyboard navigation through all six tour panels and both installation methods. Verify screenshot zoom, previous and next, Escape and focus return.
+- Check the copy buttons, the product guide, the GitHub links and a direct link such as `#calendar`.
+- Check `404.html` at the deployment path and confirm the share image URL is absolute.
+
+GitHub Pages publishes the root of `main`. Review changes on a branch before merging. For a custom domain, add a `CNAME`, update the canonical and social URLs in `index.html` and change the project paths in `404.html`.
 
 ## License
 
