@@ -1,26 +1,28 @@
 <!doctype html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-	<title>Page not found — Zajel Mail</title>
-	<link rel="icon" type="image/svg+xml" href="/zajel-mail-website/assets/favicon.svg?v=0.6.0">
-	<link rel="icon" type="image/png" sizes="32x32" href="/zajel-mail-website/assets/favicon-32.png?v=0.6.0">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;600&display=swap">
-	<style>
-		:root { --bg: #f6f8fb; --fg: #0e1726; --muted: #4f5d72; --accent: #2563eb; color-scheme: light; }
-		@media (prefers-color-scheme: dark) { :root { --bg: #080b11; --fg: #e8edf4; --muted: #a2adbd; --accent: #3b82f6; color-scheme: dark; } }
-		body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; background: var(--bg); color: var(--fg); font-family: 'IBM Plex Sans', system-ui, sans-serif; padding: 24px max(20px, env(safe-area-inset-left, 0px)); }
-		h1 { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-size: clamp(36px, 8vw, 64px); letter-spacing: -0.03em; margin: 0; }
-		p { color: var(--muted); font-size: 18px; }
-		a { display: inline-block; margin-top: 8px; padding: 12px 22px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
-	</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Page not found — Zajel Mail</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/zajel-mail-website/assets/favicon.svg">
+  <link rel="stylesheet" href="/zajel-mail-website/assets/site.css">
+  <script>
+    try {
+      const t = localStorage.getItem('theme')
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+    } catch {}
+  </script>
 </head>
-<body>
-	<main>
-		<h1>Nothing in this folder.</h1>
-		<p>The page you were looking for isn't here.</p>
-		<a href="/zajel-mail-website/">Back to Zajel Mail</a>
-	</main>
+<body class="lost">
+  <main class="wrap closing">
+    <svg aria-hidden="true" viewBox="80 92 390 282"><polygon points="214,298 236,128 302,298" fill="#1F4E6B"/><polygon points="84,222 172,298 204,306" fill="#3A7FA8"/><polygon points="84,222 204,306 150,312" fill="#24597A"/><polygon points="168,298 366,296 290,370" fill="#24597A"/><polygon points="168,298 290,370 236,318" fill="#183F57"/><polygon points="190,300 304,96 274,300" fill="#6CB2D8"/><polygon points="274,300 304,96 342,298" fill="#3F86B3"/><polygon points="318,300 396,226 382,300" fill="#3F86B3"/><polygon points="396,226 428,254 382,300" fill="#24597A"/><polygon points="428,254 466,270 418,278" fill="#E3B04B"/></svg>
+    <h1>Page <em>not found.</em></h1>
+    <p>The link may be out of date. Head back to Zajel Mail or browse the product guide.</p>
+    <div class="actions">
+      <a class="button primary" href="/zajel-mail-website/">Back to Zajel</a>
+      <a class="button secondary" href="https://github.com/odaiameera/zajel-mail/blob/main/docs/guide.md">Product guide <svg class="icon out" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    </div>
+  </main>
 </body>
 </html>
